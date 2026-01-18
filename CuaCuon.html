@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>CUA CUON UBND EAKAO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0 10px 40px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 1.8rem;
+    }
+
+    .remote {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .remote-card {
+      background: white;
+      width: 320px;
+      padding: 25px 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .remote-card h2 {
+      margin-bottom: 25px;
+      font-size: 1.4rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px 0;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      position: relative;
+      color: white;
+    }
+
+    .btn.open  { background: #2e7d32; }
+    .btn.stop  { background: #f9a825; color: #000; }
+    .btn.close { background: #c62828; }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .text {
+      display: block;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<h1></h1>
+
+<div class="remote">
+  <div class="remote-card">
+    <h2>CỬA CUỐN</h2>
+
+    <button class="btn open" id="btnOpen">
+      <span class="icon">⬆️</span>
+      <span class="text">MỞ</span>
+    </button>
+
+    <button class="btn stop" id="btnStop">
+      <span class="icon">⏹️</span>
+      <span class="text">DỪNG</span>
+    </button>
+
+    <button class="btn close" id="btnClose">
+      <span class="icon">⬇️</span>
+      <span class="text">ĐÓNG</span>
+    </button>
+  </div>
+</div>
+
+<footer>
+  Created by TIAN
+</footer>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyApSSSLVDy8obPlE6NNiRCh2orR_K-xAVU",
+    authDomain: "cuacuonesp32.firebaseapp.com",
+    databaseURL: "https://cuacuonesp32-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "cuacuonesp32",
+    storageBucket: "cuacuonesp32.firebasestorage.app",
+    messagingSenderId: "888197082292",
+    appId: "1:888197082292:web:9c000e2b596be4f75ebbe1"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+
+  function toggleRelay(relayPath) {
+    const ref = db.ref("/" + relayPath);
+
+    ref.get().then(snapshot => {
+      const current = snapshot.val() === true;
+      const next = !current;
+
+      ref.set(next);
+      console.log(`[WEB] ${relayPath}: ${current} -> ${next}`);
+    });
+  }
+
+  document.getElementById("btnOpen").onclick  = () => toggleRelay("relay1");
+  document.getElementById("btnStop").onclick  = () => toggleRelay("relay2");
+  document.getElementById("btnClose").onclick = () => toggleRelay("relay3");
+</script>
+
+
+
+</body>
+</html>
